@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "learning-review-planner"
+version = "0.1.0"
+description = "Schedule spaced reviews for notes and flashcards using a transparent local algorithm."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "zchstime" }]
+keywords = ['spaced-repetition', 'learning', 'flashcards', 'education', 'productivity', 'local-first']
+[project.scripts]
+review-plan = "learning_review_planner.__main__:main"
+[tool.setuptools.packages.find]
+where = ["src"]
