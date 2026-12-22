@@ -32,6 +32,20 @@ review-plan examples/cards.csv --date 2026-09-07
 
 Use the synthetic [`examples/`](examples/) data for a safe first run. Run `review-plan --help` for the complete command reference.
 
+### Record a review
+
+```bash
+review-plan examples/cards.csv --review "Python context managers" --quality 5 \
+  --date 2026-09-07 --output updated-cards.csv
+review-plan updated-cards.csv --date 2026-09-15
+```
+
+`--review` selects an exact, unique `item`. Supply a rating from 0 to 5 and a new
+output path. The export records the rating and review date, recalculates the
+interval and ease, and retains the other cards and columns. It never writes to
+the original CSV or overwrites an existing export. If no date is supplied,
+today is used. Without `--review`, the command still produces the Markdown queue.
+
 ## Design
 
 ```text
